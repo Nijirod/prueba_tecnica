@@ -1,0 +1,48 @@
+# IDE and Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+
+# PHP
+.php-cs-fixer.cache
+.phpunit.result.cache
+
+# Database
+*.sql.backup
+database_local.sql
+
+# OS
+Thumbs.db
+.Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+cache/
+
+# Compiled files
+*.pyc
+*.pyo
+
+# Node modules (if future frontend integration)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Composer (if future use)
+vendor/
+composer.lock

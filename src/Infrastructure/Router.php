@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../Controller/TeamController.php';
+require_once __DIR__ . '/../Controller/PlayerController.php';
 
 class Router
 {
@@ -31,6 +32,26 @@ class Router
         if (preg_match('/^\/teams\/(\d+)$/', $uri, $matches) && $method === 'GET') {
             $id = (int)$matches[1];
             (new TeamController())->showDetail($id);
+            return;
+        }
+
+        if ($uri === '/players/store' && $method === 'POST') {
+            (new PlayerController())->store();
+            return;
+        }   
+
+        if ($uri === '/players/delete' && $method === 'GET') {
+            (new PlayerController())->delete();
+            return;
+        }
+
+        if ($uri === '/players/edit' && $method === 'GET') {
+            (new PlayerController())->edit();
+            return;
+        }
+
+        if ($uri === '/players/update' && $method === 'POST') {
+            (new PlayerController())->update();
             return;
         }
 

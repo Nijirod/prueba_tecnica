@@ -1,6 +1,8 @@
 <?php
 
 require_once __DIR__ . '/../Repository/TeamRepository.php';
+require_once __DIR__ . '/../Repository/PlayerRepository.php';
+require_once __DIR__ . '/../Model/Team.php';
 
 class TeamController
 {
@@ -58,6 +60,12 @@ class TeamController
     {
         $repository = new TeamRepository();
         $team = $repository->findById($id);
+
+        $playerRepo = new PlayerRepository();
+        $players = $playerRepo->findByTeamId($id);
+
+        $teamModel = new Team();
+        $captain = $teamModel->getCaptain($players);
 
         if (!$team) {
             http_response_code(404);
