@@ -27,9 +27,25 @@ class TeamController
         $city = $_POST['city'] ?? null;
         $sport = $_POST['sport'] ?? null;
         $createdAt = $_POST['created_at'] ?? null;
+        $errors = [];
 
-        if (!$name || !$createdAt) {
-            die("Nombre y fecha son obligatorios");
+        if (empty(trim($name))) {
+            $errors[] = "Nombre obligatorio";
+        }
+
+        if (empty($createdAt)) {
+            $errors[] = "Fecha obligatoria";
+        }
+
+        if (empty($sport)) {
+            $errors[] = "Deporte obligatorio";
+        }
+        
+        if (!empty($errors)) {
+            foreach ($errors as $error) {
+                echo "<p style='color:red'>$error</p>";
+            }
+            exit;
         }
 
         $repository = new TeamRepository();
@@ -37,6 +53,19 @@ class TeamController
 
         header("Location: /teams");
         exit;
+    }
+    public function showDetail(int $id): void
+    {
+        $repository = new TeamRepository();
+        $team = $repository->findById($id);
+
+        if (!$team) {
+            http_response_code(404);
+            echo "Equipo no encontrado";
+            return;
+        }
+
+        require __DIR__ . '/../View/team/detail.php';
     }
 
 }

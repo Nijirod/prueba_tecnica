@@ -28,6 +28,12 @@ class Router
             return;
         }
 
+        if (preg_match('/^\/teams\/(\d+)$/', $uri, $matches) && $method === 'GET') {
+            $id = (int)$matches[1];
+            (new TeamController())->showDetail($id);
+            return;
+        }
+
         echo "404 Not Found";
     }
 }

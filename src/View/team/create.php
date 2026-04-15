@@ -8,7 +8,7 @@
 <h1>Crear equipo</h1>
 
 <form method="POST" action="/teams">
-        
+
     <label>Nombre:</label>
     <input type="text" name="name" required>
     <br>
@@ -18,7 +18,7 @@
     <br>
 
     <label>Deporte:</label>
-    <select name="sport">
+    <select name="sport" required>
         <option value="">Select</option>
         <option value="futbol">Football</option>
         <option value="baloncesto">Basketball</option>

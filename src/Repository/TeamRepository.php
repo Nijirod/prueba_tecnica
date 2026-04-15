@@ -27,4 +27,13 @@ class TeamRepository
             'created_at' => $createdAt
         ]);
     }
+    public function findById(int $id): ?array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM teams WHERE id = :id");
+        $stmt->execute(['id' => $id]);
+
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ?: null;
+    }
 }
