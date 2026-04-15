@@ -19,10 +19,10 @@
 
     <label>Deporte:</label>
     <select name="sport" required>
-        <option value="">Select</option>
-        <option value="futbol">futbol</option>
-        <option value="baloncesto">baloncesto</option>
-        <option value="tenis">tenis</option>
+        <option value="">Selecciona</option>
+        <option value="futbol">Fútbol</option>
+        <option value="baloncesto">Baloncesto</option>
+        <option value="tenis">Tenis</option>
     </select>
     <br>
 
@@ -30,10 +30,10 @@
     <input type="date" name="created_at" required>
     <br>
 
-    <button type="submit">Save</button>
+    <button type="submit">Guardar</button>
 </form>
 
-<a href="/teams">Back</a>
+<a href="/teams">Volver</a>
 
 </body>
 </html>
