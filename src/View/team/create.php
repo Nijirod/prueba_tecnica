@@ -20,9 +20,9 @@
     <label>Deporte:</label>
     <select name="sport" required>
         <option value="">Select</option>
-        <option value="futbol">Football</option>
-        <option value="baloncesto">Basketball</option>
-        <option value="tenis">Tenis</option>
+        <option value="futbol">futbol</option>
+        <option value="baloncesto">baloncesto</option>
+        <option value="tenis">tenis</option>
     </select>
     <br>
 
