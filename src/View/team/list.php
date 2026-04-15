@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,8 +8,6 @@
 <h1>Listado de equipos</h1>
 
 <a href="/teams/create">Crear equipo</a>
-
-<?php var_dump($teams); ?>
 
 <?php if (empty($teams)): ?>
     <p>No hay equipos todavía.</p>
